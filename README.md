@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Legislação — consulta de documentos municipais
 
-## Getting Started
+Aplicação web para localizar documentos legislativos por estado e município. A consulta mostra o total de documentos encontrados e organiza os arquivos por categoria. Quando há um link disponível, o usuário pode abrir o documento no Google Drive.
 
-First, run the development server:
+## Como funciona a consulta
+
+1. Selecione a UF para carregar os municípios disponíveis.
+2. Escolha o município e clique em **Buscar documentos**.
+3. Confira a quantidade de arquivos em cada categoria e use **Visualizar** para abrir um documento.
+
+## Implementação
+
+A [interface de consulta](./app/page.tsx) usa React e TypeScript com Next.js. A seleção da UF determina quais municípios aparecem na segunda lista. A busca de documentos ocorre após a escolha do município.
+
+| Rota | Função |
+| --- | --- |
+| `GET /api/ufs` | Lista as unidades federativas disponíveis. |
+| `GET /api/municipios` | Carrega os municípios da UF selecionada. |
+| `GET /api/documentos` | Consulta os documentos da localidade escolhida. |
+
+O tipo `Resultado` reúne a UF, o município, o total de documentos e as categorias. Cada categoria contém sua própria contagem e a lista de arquivos. O campo opcional `linkDrive` determina se a ação de visualização aparece.
+
+## Desenvolvimento local
+
+Com Node.js e npm instalados, execute os comandos na raiz do repositório.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [localhost:3000](http://localhost:3000). Para consultar documentos reais, o servidor precisa de acesso autorizado ao acervo. Mantenha as credenciais fora do repositório.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Use `npm run lint` para verificar o código e `npm run build` para gerar a versão de produção.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Autor
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[Geovan Martins](https://github.com/geovanmartins) · [LinkedIn](https://www.linkedin.com/in/geovanmartins/)
